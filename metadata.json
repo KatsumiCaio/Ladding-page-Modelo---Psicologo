@@ -1,0 +1,6 @@
+{
+  "name": "Dra. Helena Vasconcelos - Psicologia Clínica",
+  "description": "Psicologia clínica baseada em escuta segura, acolhimento e desenvolvimento emocional para adultos. Atendimento online e presencial em São Paulo (Jardins).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
