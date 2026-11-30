@@ -383,7 +383,13 @@ export default function App() {
       {/* Áreas de Cuidado (Asymmetric Editorial Cards with Clickable Detail Modals) */}
       <section id="areas" className="py-28 md:py-36 bg-[#F8F6F0]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
+          >
             <div>
               <div className="text-xs font-sans uppercase tracking-[0.2em] text-[#9A3412] mb-3">
                 Áreas de Cuidado
@@ -395,10 +401,16 @@ export default function App() {
             <p className="text-[#525C58] text-sm md:text-base max-w-md">
               Cada sofrimento humano é singular. Clique em qualquer tema para conhecer os eixos de elaboração trabalhados em sessão.
             </p>
-          </div>
+          </motion.div>
 
           {/* Asymmetric Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          >
             {careAreas.map((area) => (
               <motion.div
                 key={area.id}
@@ -432,14 +444,20 @@ export default function App() {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Sobre a Dra. Helena Vasconcelos (Editorial Two-Column Layout) */}
       <section id="sobre" className="py-28 bg-[#EBE6DF] border-y border-[#2F453E]/15">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
+          >
             
             {/* Image Column */}
             <div className="lg:col-span-5 relative">
@@ -496,7 +514,7 @@ export default function App() {
 
             </div>
 
-          </div>
+          </motion.div>
         </div>
       </section>
 
