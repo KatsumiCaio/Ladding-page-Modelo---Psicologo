@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { 
   Heart, 
   ShieldCheck, 
@@ -30,6 +30,13 @@ import {
 } from 'lucide-react';
 
 export default function App() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   // State for Interactive Booking Simulator
@@ -167,6 +174,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#1C2421] selection:bg-[#9A3412] selection:text-white font-sans antialiased overflow-x-hidden">
       
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[3px] bg-[#9A3412] z-50 origin-left"
+      />
+
       {/* Floating WhatsApp Button */}
       <motion.a
         href="https://wa.me/5511999999999?text=Olá,%20Dra.%20Helena!%20Gostaria%20de%20conversar%20sobre%20psicoterapia."
@@ -471,6 +484,11 @@ export default function App() {
               </div>
               <div className="mt-4 text-xs font-sans uppercase tracking-widest text-[#525C58] text-center">
                 Dra. Helena Vasconcelos • CRP 06/148920
+              </div>
+
+              <div className="mt-3 flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-[#F8F6F0] border border-[#2F453E]/15 text-[#2F453E] text-xs font-medium tracking-wide shadow-sm">
+                <ShieldCheck className="w-4 h-4 text-[#9A3412] shrink-0" />
+                <span>Atendimento Ético e Sigiloso conforme normas do CFP</span>
               </div>
             </div>
 
