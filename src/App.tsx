@@ -476,7 +476,7 @@ export default function App() {
             <div className="lg:col-span-5 relative">
               <div className="rounded-2xl overflow-hidden border border-[#2F453E]/20 shadow-xl bg-[#F8F6F0]">
                 <img
-                  src="https://images.unsplash.com/photo-1594824813575-b6d85915fb38?auto=format&fit=crop&w=900&q=80"
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80"
                   alt="Dra. Helena Vasconcelos - Psicóloga Clínica"
                   className="w-full h-[480px] object-cover object-top"
                   referrerPolicy="no-referrer"
